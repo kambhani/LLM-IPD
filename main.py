@@ -88,12 +88,12 @@ def run_tournament():
     llm_models = [
         "llama3.2:1b", "llama3.2:3b",
         "gemma3:270m", "gemma3:1b", "gemma3:4b",
-        "deepseek-coder:1.5b", "deepseek-coder:7b", # Adjust tags based on your Ollama setup
-        "qwen3:0.6b", "qwen3:1.7b", "qwen3:4b", "qwen3:8b"
+         # Adjust tags based on your Ollama setup
+        "qwen3:0.6b", "qwen3:1.7b", "qwen3:4b"
     ]
 
     # Instantiate LLM players
-    llm_players = [LLMPlayer(model) for model in llm_models]
+    llm_players = [LLMPlayer(model, "http://localhost:11434") for model in llm_models]
 
     # Instantiate Deterministic players (Axelrod's classic strategies)
     # This is a sample of popular deterministic players from the literature
@@ -118,8 +118,8 @@ def run_tournament():
     # to avoid context window exhaustion and massive API costs.
     tournament = axl.Tournament(
         players=all_players,
-        turns=20,       # Number of rounds per match
-        repetitions=3,  # Number of times each pair plays a full match
+        turns=15,       # Number of rounds per match
+        repetitions=1,  # Number of times each pair plays a full match
         seed=42         # For deterministic initializations
     )
 
